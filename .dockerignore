@@ -7,4 +7,6 @@ frontend/dist
 .gitignore
 .env
 .DS_Store
+README
+.venv
 __pycache__
