@@ -27,7 +27,8 @@ export default function Profile() {
 
     const fetchProfile = async () => {
         try {
-            const res = await axios.get('http://localhost:8000/users/me', {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const res = await axios.get(`${apiUrl}/users/me`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setUser(res.data);
@@ -42,7 +43,8 @@ export default function Profile() {
         if (activeTab === "info") return;
 
         try {
-            const res = await axios.get(`http://localhost:8000/messages/?status=${statusFilter}`, {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const res = await axios.get(`${apiUrl}/messages/?status=${statusFilter}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setMessages(res.data);
@@ -51,7 +53,8 @@ export default function Profile() {
 
     const moveMessage = async (id, newStatus) => {
         try {
-            await axios.put(`http://localhost:8000/messages/${id}/status?new_status=${newStatus}`, {}, {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            await axios.put(`${apiUrl}/messages/${id}/status?new_status=${newStatus}`, {}, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchMessages(); // Refresh
@@ -60,7 +63,8 @@ export default function Profile() {
 
     const deleteMessage = async (id) => {
         try {
-            await axios.delete(`http://localhost:8000/messages/${id}`, {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            await axios.delete(`${apiUrl}/messages/${id}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             fetchMessages();

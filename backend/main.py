@@ -15,6 +15,7 @@ app = FastAPI(title="Secreto API", version="1.0.0", lifespan=lifespan)
 origins = [
     "http://localhost:3000",
     "http://localhost:5173", # Vite default
+    "*", # Allow all for now to simplify immediate deployment testing
 ]
 
 app.add_middleware(

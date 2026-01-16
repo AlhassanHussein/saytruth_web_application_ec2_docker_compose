@@ -30,7 +30,8 @@ export default function Login() {
             form.append('username', formData.username);
             form.append('password', formData.password);
 
-            const response = await axios.post('http://localhost:8000/auth/token', form, {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const response = await axios.post(`${apiUrl}/auth/token`, form, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
 

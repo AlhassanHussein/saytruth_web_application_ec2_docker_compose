@@ -42,7 +42,8 @@ export default function PublicProfile() {
 
     const fetchUser = async () => {
         try {
-            const res = await axios.get(`http://localhost:8000/users/${username}`);
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const res = await axios.get(`${apiUrl}/users/${username}`);
             setUser(res.data);
             checkIfFriend(res.data.id);
         } catch (err) {
@@ -56,7 +57,8 @@ export default function PublicProfile() {
             return;
         }
         try {
-            const res = await axios.get('http://localhost:8000/users/favorites/list', {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const res = await axios.get(`${apiUrl}/users/favorites/list`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const favorites = res.data;
@@ -81,13 +83,15 @@ export default function PublicProfile() {
         try {
             if (isFriend) {
                 // Unfriend logic
-                await axios.delete(`http://localhost:8000/users/favorites/${user.id}`, {
+                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+                await axios.delete(`${apiUrl}/users/favorites/${user.id}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setIsFriend(false);
             } else {
                 // Add friend logic
-                await axios.post(`http://localhost:8000/users/favorites/${user.id}`, {}, {
+                const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+                await axios.post(`${apiUrl}/users/favorites/${user.id}`, {}, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setIsFriend(true);
@@ -99,7 +103,8 @@ export default function PublicProfile() {
 
     const fetchPublicMessages = async () => {
         try {
-            const res = await axios.get(`http://localhost:8000/messages/public/${username}`);
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const res = await axios.get(`${apiUrl}/messages/public/${username}`);
             setPublicMessages(res.data);
         } catch (err) {
             console.error("Error fetching messages");
@@ -112,7 +117,8 @@ export default function PublicProfile() {
         try {
             // Note: The backend route for sending message might need `receiver_username`.
             // Let's check `MessageCreate` schema in backend. It has `receiver_username`.
-            await axios.post('http://localhost:8000/messages/', {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            await axios.post(`${apiUrl}/messages/`, {
                 receiver_username: username,
                 content: newMessage
             });

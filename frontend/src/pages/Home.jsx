@@ -18,7 +18,8 @@ export default function Home() {
 
     const fetchFavorites = async () => {
         try {
-            const response = await axios.get('http://localhost:8000/users/favorites/list', {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const response = await axios.get(`${apiUrl}/users/favorites/list`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setFavorites(response.data);

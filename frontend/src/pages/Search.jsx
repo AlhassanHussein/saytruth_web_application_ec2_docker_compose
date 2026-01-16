@@ -19,7 +19,8 @@ export default function Search() {
         if (!query) return;
         setLoading(true);
         try {
-            const response = await axios.get(`http://localhost:8000/users/search?q=${query}`, {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            const response = await axios.get(`${apiUrl}/users/search?q=${query}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setResults(response.data);

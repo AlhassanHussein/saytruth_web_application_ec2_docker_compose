@@ -32,7 +32,8 @@ export default function Signup() {
         setError("");
 
         try {
-            await axios.post('http://localhost:8000/auth/signup', {
+            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+            await axios.post(`${apiUrl}/auth/signup`, {
                 username: formData.username,
                 password: formData.password,
                 email: formData.email,
